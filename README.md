@@ -17,6 +17,23 @@ Open http://127.0.0.1:8077/
 
 Run tests: `./.venv/bin/python -m pytest backend/tests -v`
 
+## Deploy (Render)
+
+This repo includes a `render.yaml` blueprint — Render will auto-detect it.
+
+1. Push this repo to GitHub (already done if you're reading this on GitHub).
+2. Go to https://dashboard.render.com/blueprints → **New Blueprint Instance** →
+   connect this repo. Render reads `render.yaml` and provisions the web
+   service automatically (free plan, Python 3.12, `uvicorn backend.main:app`).
+3. Optionally set any of the API keys from `.env.example` as environment
+   variables in the Render dashboard (Settings → Environment) — everything
+   works without them, just with sample data for those sources.
+4. First deploy takes a couple of minutes; Render gives you a
+   `https://<service-name>.onrender.com` URL when it's live.
+
+The free plan spins down after 15 minutes idle and takes ~30-50s to wake up
+on the next request — normal for a free-tier demo, not a bug.
+
 ## Architecture
 
 ```
