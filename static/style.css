@@ -1,0 +1,449 @@
+/* World Gallery — editorial, NY gallery-wall design language.
+   Ivory ground, black rules, one red accent, no rounded corners, no gradients. */
+
+:root {
+  --ivory: #f4efe4;
+  --ink: #14120f;
+  --ink-soft: #4a463e;
+  --red: #c81d25;
+  --line: #14120f;
+  --card-bg: #fbf8f1;
+  --sample-bg: #efe6cf;
+  --max: 1240px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", "Nanum Myeongjo", serif;
+}
+
+.sans {
+  font-family: "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--red); }
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Header ---------- */
+header.top {
+  border-bottom: 3px solid var(--line);
+  padding: 22px 0 16px;
+}
+header.top .wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.brand span { color: var(--red); }
+.brand small {
+  display: block;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.lang-toggle {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 0;
+  border: 1.5px solid var(--ink);
+}
+.lang-toggle button {
+  background: none;
+  border: none;
+  padding: 7px 14px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+}
+.lang-toggle button.active {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+/* ---------- Hero / search ---------- */
+.hero {
+  padding: 46px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.05;
+  margin: 0 0 14px;
+  max-width: 820px;
+}
+.hero p.lede {
+  font-size: 17px;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0 0 28px;
+}
+
+.search-row {
+  display: flex;
+  gap: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.search-row input[type="text"] {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 16px 4px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: var(--ink);
+}
+.search-row input[type="text"]:focus { outline: none; }
+.search-row input[type="text"]::placeholder { color: #948d7c; font-style: italic; }
+.search-row button {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+  background: var(--ink);
+  color: var(--ivory);
+  border: none;
+  padding: 0 26px;
+  cursor: pointer;
+}
+.search-row button:hover { background: var(--red); }
+
+.search-hint {
+  margin-top: 10px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+.search-hint b { color: var(--ink); }
+
+/* ---------- Section labels ---------- */
+.section-label {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 40px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- Source strip ---------- */
+.source-strip {
+  padding: 14px 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.source-strip .tag {
+  white-space: nowrap;
+}
+.source-strip .dot-live { color: var(--red); }
+.source-strip .tag.sample { opacity: 0.55; }
+
+/* ---------- Result grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--card-bg);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.card.sample { background: var(--sample-bg); }
+.card .imgwrap {
+  aspect-ratio: 4 / 5;
+  background: #e7e0cf;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card .noimg {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.card .meta {
+  padding: 16px 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card .title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+.card .artist {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin: 0 0 10px;
+}
+.card .institution {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin: 0 0 4px;
+}
+.card .badges {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+}
+.badge {
+  border: 1px solid var(--ink);
+  padding: 2px 7px;
+  text-transform: uppercase;
+}
+.badge.pd { border-color: var(--red); color: var(--red); }
+.badge.sample { border-style: dashed; }
+.card a.src-link {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+  display: inline-block;
+  border-bottom: 1px solid var(--ink);
+}
+
+.empty-note, .loading-note {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding: 30px 0;
+}
+
+/* ---------- Ask the Museum (desk, not a chat bubble) ---------- */
+.desk {
+  border-top: 3px solid var(--line);
+  margin-top: 56px;
+  padding: 40px 0 60px;
+}
+.desk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.desk-head h2 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+  font-size: 26px;
+  margin: 0;
+}
+.desk-head p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  max-width: 480px;
+  margin: 6px 0 0;
+}
+.desk-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+}
+@media (max-width: 800px) {
+  .desk-layout { grid-template-columns: 1fr; }
+}
+.desk-form {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+}
+.desk-form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  padding: 14px 2px;
+}
+.desk-form input:focus { outline: none; }
+.desk-form button {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  background: var(--red);
+  color: var(--ivory);
+  border: none;
+  padding: 0 20px;
+  cursor: pointer;
+}
+.transcript {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.qa .q {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.qa .q::before { content: "Q — "; color: var(--red); }
+.qa .a {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.qa .a-meta {
+  margin-top: 8px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+.qa .a-meta a { border-bottom: 1px solid var(--ink-soft); }
+
+.desk-topics {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+@media (max-width: 800px) {
+  .desk-topics { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 20px; }
+}
+.desk-topics h3 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  border: 1px solid var(--ink);
+  padding: 6px 12px;
+  background: none;
+  cursor: pointer;
+}
+.chip:hover { background: var(--ink); color: var(--ivory); }
+.desk-topics .disclaim {
+  margin-top: 20px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 3px solid var(--line);
+  padding: 24px 0 40px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+footer .cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 700px) {
+  footer .cols { grid-template-columns: 1fr; }
+}
+footer h4 {
+  color: var(--ink);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
+}
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin-bottom: 4px; }
+
+[data-en] .ko-only, [data-en] .kolang { display: none; }

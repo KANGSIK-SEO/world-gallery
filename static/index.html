@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Gallery — 방에서 즐기는 세계 미술관</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1 class="brand">
+      WORLD <span>GALLERY</span>
+      <small data-i18n="tagline">방에서 즐기는 세계 미술관 — 공공 오픈 데이터로 만든 상설 전시</small>
+    </h1>
+    <div class="lang-toggle">
+      <button id="btn-ko" class="active" data-lang="ko">KO</button>
+      <button id="btn-en" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1 data-i18n="h1">세계 미술관을<br>한 곳에서 검색하세요</h1>
+    <p class="lede" data-i18n="lede">
+      메트로폴리탄, 시카고 미술관, 클리블랜드 미술관, 레이크스 미술관, 빅토리아 앤 알버트,
+      위키데이터를 비롯한 전 세계 공공 미술 API를 하나의 화면에서 통합 검색합니다.
+    </p>
+    <form id="search-form" class="search-row">
+      <input id="search-input" type="text" data-i18n-placeholder="searchPlaceholder"
+             placeholder="작가, 작품, 시대를 입력하세요 (예: van gogh, 고흐, monet)">
+      <button type="submit" data-i18n="searchBtn">SEARCH</button>
+    </form>
+    <p class="search-hint" data-i18n="searchHint">
+      <b>Tip.</b> 대부분의 컬렉션 API는 영문 색인입니다. 한국어 작가명 일부(고흐, 모네, 클림트 등)는 자동으로 영문 변환되어 검색됩니다.
+    </p>
+  </section>
+
+  <div class="section-label" data-i18n="sourcesLabel">DATA SOURCES</div>
+  <div id="source-strip" class="source-strip sans"></div>
+
+  <div class="section-label" id="results-label" data-i18n="featuredLabel">FEATURED WORKS</div>
+  <div id="results" class="grid"></div>
+  <div id="results-note" class="empty-note"></div>
+
+  <section class="desk">
+    <div class="desk-head">
+      <div>
+        <h2 data-i18n="deskTitle">ASK THE MUSEUM</h2>
+        <p data-i18n="deskSub">
+          관람 시간, 입장료, 예약, 환불, 접근성, 사진 촬영 등 방문 안내를 물어보세요.
+          모르는 내용은 추측하지 않고 공식 확인을 안내해 드립니다.
+        </p>
+      </div>
+    </div>
+    <div class="desk-layout">
+      <div>
+        <form id="ask-form" class="desk-form">
+          <input id="ask-input" type="text" data-i18n-placeholder="askPlaceholder"
+                 placeholder="예: 메트로폴리탄 입장료 얼마야?">
+          <button type="submit" data-i18n="askBtn">ASK</button>
+        </form>
+        <div id="transcript" class="transcript"></div>
+      </div>
+      <div class="desk-topics">
+        <h3 data-i18n="tryLabel">TRY ASKING</h3>
+        <div class="chip-row" id="chip-row"></div>
+        <p class="disclaim" data-i18n="deskDisclaim">
+          이 안내는 공식 자료를 요약한 참고 정보이며, 요금·시간 등은 방문 전 반드시
+          해당 미술관 공식 홈페이지에서 다시 확인해 주세요.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h4 data-i18n="footAbout">ABOUT</h4>
+      <ul>
+        <li data-i18n="footAbout1">공공 미술관 오픈 API를 통합한 개인 프로젝트 MVP입니다.</li>
+        <li data-i18n="footAbout2">일부 소스는 키가 없어 샘플 데이터로 표시됩니다 (카드에 점선 테두리 표시).</li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footRights">RIGHTS &amp; LICENSE</h4>
+      <ul>
+        <li data-i18n="footRights1">각 작품의 license 값을 확인 후 재사용하세요.</li>
+        <li data-i18n="footRights2">붉은 테두리 배지(PD/CC0)만 상업적 재사용에 안전합니다.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footContact">CONTACT</h4>
+      <ul>
+        <li>kangsikseoul@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>
